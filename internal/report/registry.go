@@ -12,6 +12,9 @@ func registerOEELabel(name string, oee float64) {
 }
 
 func (s *LabelStore) Put(name string, oee float64) {
+	if s.byName == nil {
+		s.byName = make(map[string]float64)
+	}
 	s.byName[name] = oee
 }
 
