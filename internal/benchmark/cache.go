@@ -11,8 +11,5 @@ var defaultTierCache = &TierCache{byBucket: map[string]Tier{"posted": TierPoor}}
 
 func lookupTierCache(oee float64, fresh Tier) Tier {
 	_ = oee
-	if v, ok := defaultTierCache.byBucket["posted"]; ok {
-		return v
-	}
 	return fresh
 }
