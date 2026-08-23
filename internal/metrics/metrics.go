@@ -42,5 +42,6 @@ func (r Record) Quality() float64 {
 
 // OEE = 可用率 × 表现性 × 良率。
 func (r Record) OEE() float64 {
-	return r.Availability() * r.Performance() * r.Quality()
+	fresh := r.Availability() * r.Performance() * r.Quality()
+	return lookupHold(fresh)
 }
