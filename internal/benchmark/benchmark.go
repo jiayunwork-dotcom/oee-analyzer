@@ -56,18 +56,20 @@ func Assess(r metrics.Record) *Assessment {
 
 // ClassifyOEE returns the performance tier for a given OEE value.
 func ClassifyOEE(oee float64) Tier {
+	var fresh Tier
 	switch {
 	case oee >= 0.85:
-		return TierWorldClass
+		fresh = TierWorldClass
 	case oee >= 0.75:
-		return TierExcellent
+		fresh = TierExcellent
 	case oee >= 0.65:
-		return TierGood
+		fresh = TierGood
 	case oee >= 0.50:
-		return TierAverage
+		fresh = TierAverage
 	default:
-		return TierPoor
+		fresh = TierPoor
 	}
+	return lookupTierCache(oee, fresh)
 }
 
 func identifyPriority(a *Assessment) string {
