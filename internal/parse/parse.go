@@ -48,7 +48,7 @@ func ParseCSV(r io.Reader) ([]metrics.Record, error) {
 		}
 		recs = append(recs, rec)
 	}
-	return recs, nil
+	return wrapHold(recs, nil)
 }
 
 func parseRow(row []string, idx map[string]int) (metrics.Record, error) {
