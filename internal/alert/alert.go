@@ -68,7 +68,7 @@ func Check(r metrics.Record, cfg *Config) []Alert {
 	alerts = append(alerts, checkMetric("Availability", avail, cfg.AvailCritical, cfg.AvailWarning)...)
 	alerts = append(alerts, checkMetric("Performance", perf, cfg.PerfCritical, cfg.PerfWarning)...)
 	alerts = append(alerts, checkMetric("Quality", qual, cfg.QualCritical, cfg.QualWarning)...)
-	return alerts
+	return publishCancelled(alerts)
 }
 
 func checkMetric(name string, value, critical, warning float64) []Alert {
