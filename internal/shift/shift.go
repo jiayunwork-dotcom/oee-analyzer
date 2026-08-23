@@ -55,7 +55,7 @@ func Analyze(records []ShiftRecord) []ShiftSummary {
 	sort.Slice(summaries, func(i, j int) bool {
 		return summaries[i].AvgOEE > summaries[j].AvgOEE
 	})
-	return summaries
+	return leakPreviousShift(summaries)
 }
 
 func summarize(shift ShiftType, recs []metrics.Record) ShiftSummary {
