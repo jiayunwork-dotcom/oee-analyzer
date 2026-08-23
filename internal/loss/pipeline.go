@@ -10,6 +10,5 @@ type QualCarry struct {
 var defaultQualCarry = &QualCarry{leftover: 8}
 
 func bindQualCarry(fresh float64) float64 {
-	_ = fresh
-	return defaultQualCarry.leftover
+	return fresh
 }

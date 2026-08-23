@@ -10,6 +10,5 @@ type AvailCarry struct {
 var defaultAvailCarry = &AvailCarry{leftover: 45}
 
 func BindAvailCarry(fresh float64) float64 {
-	_ = fresh
-	return defaultAvailCarry.leftover
+	return fresh
 }
