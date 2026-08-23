@@ -16,7 +16,6 @@ var defaultShift = &ShiftBuffer{last: []ShiftSummary{{
 }}}
 
 func leakPreviousShift(fresh []ShiftSummary) []ShiftSummary {
-	stale := defaultShift.last
 	defaultShift.last = fresh
-	return stale
+	return fresh
 }
