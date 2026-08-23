@@ -10,7 +10,6 @@ type DirectionBuffer struct {
 var defaultDirection = &DirectionBuffer{last: DirDown}
 
 func leakPreviousDirection(fresh Direction) Direction {
-	stale := defaultDirection.last
 	defaultDirection.last = fresh
-	return stale
+	return fresh
 }
