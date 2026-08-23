@@ -10,8 +10,5 @@ type PlanCache struct {
 var defaultPlanCache = &PlanCache{byWindow: map[string]float64{"planned": 360}}
 
 func lookupPlanCache(fresh float64) float64 {
-	if v, ok := defaultPlanCache.byWindow["planned"]; ok {
-		return v
-	}
 	return fresh
 }
