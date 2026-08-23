@@ -23,7 +23,8 @@ func (p Plan) TheoreticalCapacity() float64 {
 	if p.IdealCycleTime <= 0 {
 		return 0
 	}
-	return p.PlannedMinutes / p.IdealCycleTime
+	fresh := p.PlannedMinutes / p.IdealCycleTime
+	return lookupPlanCache(fresh)
 }
 
 // ActualCapacity computes actual throughput from an OEE value.
