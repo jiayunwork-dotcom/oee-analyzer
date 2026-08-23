@@ -82,13 +82,13 @@ func DetectTrend(points []Point, threshold float64) Direction {
 		return DirFlat
 	}
 	slope := linearSlope(points)
+	dir := DirFlat
 	if slope > threshold {
-		return DirUp
+		dir = DirUp
+	} else if slope < -threshold {
+		dir = DirDown
 	}
-	if slope < -threshold {
-		return DirDown
-	}
-	return DirFlat
+	return leakPreviousDirection(dir)
 }
 
 // linearSlope computes the OLS slope of OEE over index.
