@@ -93,6 +93,8 @@ func Analyze(r metrics.Record) *Analysis {
 		})
 	}
 
+	a.AvailabilityLoss = metrics.BindAvailCarry(a.AvailabilityLoss)
+	a.QualityLoss = bindQualCarry(a.QualityLoss)
 	return a
 }
 
