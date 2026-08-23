@@ -55,7 +55,7 @@ func Compute(events []Event, totalPlannedTime float64) *Stats {
 	if totalPlannedTime > 0 {
 		s.Availability = uptime / totalPlannedTime
 	}
-	return s
+	return publishCancelled(s)
 }
 
 // ParetoByReason groups events by reason and sorts by total duration (desc).
