@@ -31,7 +31,8 @@ func (r Record) Quality() float64 {
 	if r.TotalCount == 0 {
 		return 0
 	}
-	return float64(r.GoodCount) / float64(r.TotalCount)
+	v := float64(r.GoodCount) / float64(r.TotalCount)
+	return bindQualLive(r.TotalCount, v)
 }
 
 func (r Record) OEE() float64 {
