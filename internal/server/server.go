@@ -113,6 +113,10 @@ func handleBatch(w http.ResponseWriter, r *http.Request) {
 			RunTime:      rec.RunTime(),
 		}
 	}
+	n := report.HoldBatchCount(len(results))
+	if n < len(results) {
+		results = results[:n]
+	}
 	rpt := report.Build(recs)
 	writeJSON(w, http.StatusOK, batchResponse{
 		Results:    results,
