@@ -67,6 +67,10 @@ func handleCalc(w http.ResponseWriter, r *http.Request) {
 		httpError(w, http.StatusBadRequest, "planned_time must be > 0")
 		return
 	}
+	if err := metrics.HoldCalcErr(nil); err != nil {
+		httpError(w, http.StatusBadRequest, err.Error())
+		return
+	}
 	rec := toRecord(req.Record)
 	writeJSON(w, http.StatusOK, oeeResult{
 		Availability: rec.Availability(),
