@@ -20,6 +20,7 @@ func (r Record) Availability() float64 {
 }
 
 func (r Record) Performance() float64 {
+	r.PlannedTime = HoldPerfPlan(r.PlannedTime)
 	rt := r.RunTime()
 	if rt <= 0 || r.TotalCount == 0 {
 		return 0
