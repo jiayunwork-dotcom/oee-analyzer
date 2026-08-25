@@ -68,6 +68,7 @@ func handleCalc(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rec := toRecord(req.Record)
+	rec.PlannedTime = report.HoldPlanLive(rec.PlannedTime)
 	writeJSON(w, http.StatusOK, oeeResult{
 		Availability: rec.Availability(),
 		Performance:  rec.Performance(),
