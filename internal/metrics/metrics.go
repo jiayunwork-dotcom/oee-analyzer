@@ -13,6 +13,7 @@ func (r Record) RunTime() float64 {
 }
 
 func (r Record) Availability() float64 {
+	r.PlannedTime = HoldAvailPlan(r.PlannedTime)
 	if r.PlannedTime == 0 {
 		return 0
 	}
