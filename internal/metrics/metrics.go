@@ -35,5 +35,6 @@ func (r Record) Quality() float64 {
 }
 
 func (r Record) OEE() float64 {
-	return r.Availability() * r.Performance() * r.Quality()
+	v := r.Availability() * r.Performance() * r.Quality()
+	return HoldOEELive(v)
 }
