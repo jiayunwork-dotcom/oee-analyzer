@@ -26,8 +26,8 @@ func (r *Report) AverageOEE() float64 {
 
 func Build(records []metrics.Record) *Report {
 	r := &Report{Records: records}
-	for _, rec := range records {
-		r.OEEs = append(r.OEEs, rec.OEE())
+	for i, rec := range records {
+		r.OEEs = append(r.OEEs, metrics.BindOEELive(i, rec.OEE()))
 	}
 	return r
 }
