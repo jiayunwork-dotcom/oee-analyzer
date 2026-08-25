@@ -16,7 +16,8 @@ func (r Record) Availability() float64 {
 	if r.PlannedTime == 0 {
 		return 0
 	}
-	return r.RunTime() / r.PlannedTime
+	v := r.RunTime() / r.PlannedTime
+	return overlayAvail(v)
 }
 
 func (r Record) Performance() float64 {
